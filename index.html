@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orlando Kodjo</title>
+<meta name="description" content="Orlando Kodjo, engineering student at ISEP Paris. I build AI systems end to end: data in, model or LLM in the middle, a tool people use at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --card: #181818;
+    --card-2: #202020;
+    --line: #2b2b2b;
+    --text: #f3f3f1;
+    --muted: #9b9b97;
+    --yellow: #f6df1c;
+    --on-yellow: #141414;
+    --radius-lg: 22px;
+    --radius: 14px;
+    --wide: "Archivo", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Manrope", system-ui, sans-serif; font-size: 1rem; line-height: 1.6;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* Buttons and pills */
+  .btn {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font: 600 .9rem/1 "Manrope", sans-serif; text-decoration: none;
+    padding: .8rem 1.25rem; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--card-2); color: var(--text); cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .btn:hover { border-color: #444; }
+  .btn-yellow { background: var(--yellow); color: var(--on-yellow); border-color: var(--yellow); }
+  .btn-yellow:hover { background: #fff04d; border-color: #fff04d; }
+  .btn-dark { background: var(--on-yellow); color: var(--text); border-color: var(--on-yellow); }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,15,15,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid transparent;
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 1rem; }
+  .logo { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 1.05rem; letter-spacing: .02em; text-decoration: none; }
+  .nav ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; }
+  .nav ul a {
+    display: block; padding: .45rem .95rem; border-radius: 999px; text-decoration: none;
+    font-size: .85rem; font-weight: 600; color: var(--muted); transition: color .15s, background .15s;
+  }
+  .nav ul a:hover { color: var(--text); }
+  .nav ul a[aria-current="true"] { background: var(--yellow); color: var(--on-yellow); }
+
+  /* Hero */
+  .hero { position: relative; padding: 4.5rem 0 3rem; text-align: center; overflow: hidden; }
+  .hello { color: var(--yellow); font-style: italic; font-weight: 500; margin: 0 0 1rem; }
+  .headline {
+    position: relative; display: inline-block; margin: 0;
+    font-family: var(--wide); font-stretch: 125%; font-weight: 900; text-transform: uppercase;
+    font-size: clamp(2.4rem, 7.4vw, 6.4rem); line-height: .96; letter-spacing: -.01em;
+  }
+  .headline .line { display: block; }
+  .inset {
+    display: inline-block; vertical-align: middle; position: relative;
+    width: 1.35em; height: .95em; margin: 0 .12em; border-radius: .16em; overflow: hidden;
+    background: var(--card-2); border: 2px solid var(--bg); transform: rotate(-6deg) translateY(-.04em);
+  }
+  .inset.r { transform: rotate(7deg) translateY(-.04em); }
+  .inset img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block; }
+  .inset .initials {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: var(--yellow); color: var(--on-yellow); font-size: .42em; letter-spacing: 0;
+  }
+  .inset .term {
+    position: absolute; inset: 0; padding: .14em .16em; text-align: left;
+    font: 500 .14em/1.3 "JetBrains Mono", monospace; text-transform: none; color: #cfcfcb; letter-spacing: 0;
+  }
+  .term .y { color: var(--yellow); }
+  .tag {
+    position: absolute; left: -3%; bottom: -2.1em;
+    display: flex; flex-direction: column; align-items: flex-start; gap: .35rem;
+    font-size: 1rem; letter-spacing: 0; text-transform: none; font-family: "Manrope", sans-serif; font-stretch: 100%;
+  }
+  .tag .pill { background: var(--yellow); color: var(--on-yellow); font-weight: 700; padding: .45rem 1rem; border-radius: 999px; transform: rotate(-4deg); }
+  .tag small { font-weight: 500; color: var(--muted); font-size: .8rem; padding-left: .7rem; }
+  .spark { position: absolute; pointer-events: none; }
+  .spark, .spark-inline { fill: currentColor; }
+  .s1 { color: var(--yellow); width: clamp(38px, 5vw, 64px); top: 2.2rem; right: 12%; }
+  .s2 { color: var(--text); width: 22px; top: 7.5rem; right: 9%; }
+  .s3 { color: var(--text); width: clamp(26px, 3.4vw, 40px); bottom: 5.2rem; left: 10%; }
+  .cta-row { margin-top: 5.25rem; display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+  .email-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: #fff; color: #555; border-radius: 999px; padding: .3rem .3rem .3rem 1.2rem; font-size: .9rem;
+  }
+  .email-pill .btn { padding: .65rem 1.1rem; }
+  .copied { color: var(--yellow); font-size: .85rem; min-height: 1.4em; margin: .75rem 0 0; }
+
+  /* Intro */
+  .intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3rem; padding: 3.5rem 0 2.5rem; align-items: start; }
+  .intro h2 { font-family: var(--wide); font-stretch: 110%; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; margin: 0; }
+  .intro h2 .spark-inline { color: var(--yellow); width: .6em; display: inline-block; vertical-align: top; }
+  .intro p { color: var(--muted); margin: 0 0 1rem; max-width: 56ch; }
+  .intro p strong { color: var(--text); font-weight: 600; }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: 1fr 1fr 2.2fr; gap: 1rem; padding-bottom: 5rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.25rem; }
+  .card-label { display: inline-block; font-size: .78rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; margin-bottom: 1rem; }
+  .card h3 { font-size: 1.05rem; margin: 0 0 .35rem; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .big-fact { font-family: var(--wide); font-stretch: 125%; font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--yellow); margin: .6rem 0 .5rem; }
+  .steps-panel h3 { margin-top: .25rem; }
+  .steps-panel p { min-height: 4.8em; max-width: 60ch; }
+  .step-tabs { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: 1rem; }
+  .step-tabs button {
+    font: 600 .8rem/1 "Manrope", sans-serif; padding: .55rem .95rem; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .step-tabs button[aria-selected="true"] { background: var(--yellow); color: var(--on-yellow); border-color: var(--yellow); }
+
+  /* Section headings */
+  .section { padding: 5rem 0; border-top: 1px solid var(--line); }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.25rem; flex-wrap: wrap; }
+  .section-head h2 { font-family: var(--wide); font-stretch: 110%; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; margin: 0; max-width: 18ch; }
+  .section-head p { color: var(--muted); margin: 0; max-width: 42ch; font-size: .95rem; }
+  .section-head.center { flex-direction: column; align-items: center; text-align: center; gap: .75rem; }
+  .section-head.center h2 { max-width: 24ch; }
+
+  /* Accordion */
+  .acc { border-radius: var(--radius-lg); background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+  .acc details + details { border-top: 1px solid var(--line); }
+  .acc summary {
+    list-style: none; cursor: pointer; display: grid; align-items: center; gap: 1rem;
+    grid-template-columns: 3rem 1.6fr 1.3fr 1fr auto; padding: 1.15rem 1.4rem;
+  }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary:hover { background: #1c1c1c; }
+  .acc .num { font-family: var(--wide); font-weight: 800; font-size: 1.2rem; }
+  .acc .k { display: block; font-size: .72rem; color: var(--muted); }
+  .acc .v { display: block; font-weight: 600; font-size: .95rem; line-height: 1.35; }
+  .toggle {
+    font-size: .78rem; font-weight: 700; padding: .4rem .85rem; border-radius: 999px;
+    background: var(--card-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap;
+  }
+  .toggle::after { content: "Show"; }
+  details[open] .toggle { background: var(--yellow); color: var(--on-yellow); border-color: var(--yellow); }
+  details[open] .toggle::after { content: "Hide"; }
+  details[open] summary { background: #1c1c1c; }
+  .acc-body { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: .25rem 1.4rem 1.6rem; background: #1c1c1c; }
+  .acc-body dl, .detail dl { grid-column: 2; margin: 0; display: grid; grid-template-columns: 8rem minmax(0, 66ch); gap: .7rem 1.25rem; }
+  .acc-body dt, .detail dt { color: var(--yellow); font-weight: 600; font-size: .9rem; }
+  .acc-body dd, .detail dd { margin: 0; color: #d4d4d0; font-size: .95rem; }
+  .acc-body ul, .detail ul { margin: 0; padding-left: 1.1rem; }
+  .acc-body li + li, .detail li + li { margin-top: .3rem; }
+  .acc-body a, .detail a { color: var(--yellow); }
+  .acc-body code, .detail code { background: #2a2a2a; padding: .05em .3em; border-radius: 4px; font-size: .85em; }
+
+  /* Project grid */
+  .filters { display: flex; gap: .4rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+  .filters button {
+    font: 600 .82rem/1 "Manrope", sans-serif; padding: .6rem 1.05rem; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--muted); cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { background: var(--yellow); color: var(--on-yellow); border-color: var(--yellow); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .proj { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: .7rem .7rem 1.1rem; }
+  .proj[hidden] { display: none; }
+  .screen {
+    background: #0b0b0b; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem;
+    aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: space-between;
+    font: .78rem/1.5 "JetBrains Mono", monospace; color: #bdbdb8;
+  }
+  .screen .dots { display: flex; gap: 5px; }
+  .screen .dots i { width: 8px; height: 8px; border-radius: 50%; background: #333; }
+  .screen .dots i:first-child { background: var(--yellow); }
+  .flow { color: var(--text); font-size: .86rem; }
+  .flow b { color: var(--yellow); font-weight: 500; }
+  .proj-body { padding: 1rem .5rem 0; display: flex; flex-direction: column; flex: 1; }
+  .proj h3 { margin: 0 0 .4rem; font-size: 1.08rem; }
+  .proj p { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+  .chips { display: flex; gap: .35rem; flex-wrap: wrap; margin: 0 0 1.1rem; padding: 0; list-style: none; }
+  .chips li { font-size: .72rem; font-weight: 600; color: #cfcfcb; background: var(--card-2); border: 1px solid var(--line); padding: .2rem .6rem; border-radius: 999px; }
+  .proj .actions { margin-top: auto; display: flex; gap: .5rem; }
+  .proj .actions .btn { padding: .6rem 1rem; font-size: .82rem; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: auto auto; gap: 1rem; }
+  .services .intro-cell { grid-row: span 2; padding-right: 2rem; }
+  .services .intro-cell h2 { font-family: var(--wide); font-stretch: 110%; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; margin: 0 0 1rem; }
+  .services .intro-cell p { color: var(--muted); margin: 0; max-width: 40ch; }
+  .svc { position: relative; min-height: 210px; display: flex; flex-direction: column; overflow: hidden; }
+  .svc .card-label { align-self: flex-start; }
+  .svc h3 { font-size: 1.1rem; margin: 0 0 .5rem; }
+  .svc p { flex: 1; }
+  .svc .arrow { align-self: flex-end; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); margin-top: 1rem; }
+  .svc .arrow svg { width: 14px; height: 14px; }
+  .svc.hl { background: var(--yellow); border-color: var(--yellow); color: var(--on-yellow); }
+  .svc.hl p { color: #3a3a1a; }
+  .svc.hl .card-label { color: var(--on-yellow); border-color: rgba(0,0,0,.25); }
+  .svc.hl .arrow { background: var(--on-yellow); color: var(--yellow); border-color: var(--on-yellow); }
+  .svc.hl::before {
+    content: ""; position: absolute; right: -30px; top: -30px; width: 130px; height: 130px;
+    border: 1px solid rgba(0,0,0,.18); border-radius: 50%;
+  }
+
+  /* Footer CTA */
+  .closing { text-align: center; padding: 6rem 0 3rem; border-top: 1px solid var(--line); position: relative; overflow: hidden; }
+  .closing h2 {
+    margin: 0 0 1.5rem; font-family: var(--wide); font-stretch: 125%; font-weight: 900; text-transform: uppercase;
+    font-size: clamp(2.2rem, 7vw, 5.6rem); line-height: .95;
+  }
+  .closing p { color: var(--muted); margin: 0 auto 2rem; max-width: 48ch; }
+  .closing .s1 { top: 2.5rem; right: 8%; }
+  .closing .row { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+  .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; color: var(--muted); font-size: .82rem; padding: 2rem 0 2.5rem; border-top: 1px solid var(--line); margin-top: 5rem; text-align: left; }
+
+  .acc-body .context { grid-column: 2; margin: 0 0 1rem; color: var(--muted); max-width: 70ch; }
+  .acc .v.loc { font-weight: 500; color: #d4d4d0; }
+
+  /* Project detail dialog */
+  dialog.detail {
+    width: min(780px, calc(100% - 2rem)); max-height: calc(100% - 3rem); padding: 0;
+    background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  }
+  dialog.detail::backdrop { background: rgba(0,0,0,.72); }
+  .detail-inner { padding: 1.75rem 1.75rem 2rem; }
+  .detail-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; margin-bottom: 1.5rem; }
+  .detail-head h2 { margin: 0; font-family: var(--wide); font-stretch: 110%; font-size: 1.6rem; line-height: 1.15; }
+  .detail-head p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+  .detail .close { flex: none; width: 40px; height: 40px; padding: 0; justify-content: center; font-size: 1.2rem; }
+  .detail dl { margin: 0; display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .8rem 1.25rem; }
+  .detail .btn-yellow { color: var(--on-yellow); text-decoration: none; }
+  .detail .actions { margin-top: 1.75rem; display: flex; gap: .5rem; flex-wrap: wrap; }
+
+  /* Education and recognition */
+  .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .edu .card { padding: 1.5rem; }
+  .edu ul { list-style: none; margin: 0; padding: 0; }
+  .edu li { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .edu li:first-of-type { border-top: 0; padding-top: .25rem; }
+  .edu .when { float: right; color: var(--muted); font-size: .82rem; margin-left: 1rem; }
+  .edu h3 { font-size: 1rem; margin: 0 0 .25rem; }
+  .edu p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .edu .award { color: var(--yellow); font-weight: 600; }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .intro { grid-template-columns: 1fr; gap: 1.5rem; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento .steps-panel { grid-column: 1 / -1; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .services { grid-template-columns: 1fr 1fr; }
+    .services .intro-cell { grid-row: auto; grid-column: 1 / -1; padding: 0 0 1rem; }
+    .acc summary { grid-template-columns: 2.4rem 1fr auto; }
+    .acc summary .hide-sm { display: none; }
+  }
+  @media (max-width: 720px) {
+    .nav ul { display: none; }
+    .hero { padding-top: 3rem; }
+    .tag { position: static; margin: 1.6rem auto 0; align-items: center; }
+    .tag small { padding-left: 0; }
+    .cta-row { margin-top: 2rem; }
+    .s3 { bottom: auto; top: 3rem; left: 6%; }
+    .bento, .grid, .services, .edu { grid-template-columns: 1fr; }
+    .screen { aspect-ratio: 3 / 1; }
+    .acc-body .context { grid-column: 1; }
+    .detail dl { grid-template-columns: 1fr; gap: .2rem; }
+    .detail dd { margin-bottom: .8rem; }
+    .detail-inner { padding: 1.25rem; }
+    .acc-body { grid-template-columns: 1fr; padding: .25rem 1.1rem 1.4rem; }
+    .acc-body dl, .detail dl { grid-column: 1; grid-template-columns: 1fr; gap: .2rem; }
+    .acc-body dd, .detail dd { margin-bottom: .8rem; }
+    .acc summary { padding: 1rem 1.1rem; }
+    .email-pill { font-size: .8rem; padding-left: 1rem; }
+  }
+
+  /* Language toggle */
+  .nav-right { display: flex; align-items: center; gap: .5rem; }
+  .lang-btn { padding: .55rem .8rem; font-size: .8rem; letter-spacing: .02em; }
+  .lang-btn [aria-hidden] { color: var(--muted); }
+  .lang-btn .on { color: var(--yellow); }
+  html[lang="fr"] .headline { font-size: clamp(2rem, 6.2vw, 5.4rem); }
+  html[lang="fr"] .tag { bottom: -2.9em; }
+  html[lang="fr"] .cta-row { margin-top: 6rem; }
+  html[lang="fr"] .toggle::after { content: "Voir"; }
+  html[lang="fr"] details[open] .toggle::after { content: "Masquer"; }
+  @media (max-width: 720px) { html[lang="fr"] .cta-row { margin-top: 2rem; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Main" data-i18n-label="lbl.nav">
+  <div class="wrap">
+    <a class="logo" href="#home">KODJO</a>
+    <ul>
+      <li><a href="#home" data-i18n="nav.home">Home</a></li>
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#experience" data-i18n="nav.exp">Experience</a></li>
+      <li><a href="#projects" data-i18n="nav.proj">Projects</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn lang-btn" id="lang" type="button"></button>
+      <a class="btn btn-yellow" href="#contact" data-i18n="nav.contact">Contact me</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <div class="wrap">
+    <svg class="spark s1" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="spark s2" aria-hidden="true"><use href="#star"/></svg>
+    <svg class="spark s3" aria-hidden="true"><use href="#star"/></svg>
+
+    <p class="hello" data-i18n="hero.hello">Hi, I'm Orlando Kodjo</p>
+    <h1 class="headline">
+      <span class="line"><span class="inset" aria-hidden="true"><span class="initials">OK</span><img src="photo.jpg" alt="" onerror="this.remove()"></span><span data-i18n="hero.l1">I build AI</span></span>
+      <span class="line" data-i18n="hero.l2">that ships to</span>
+      <span class="line"><span data-i18n="hero.l3">real users</span><span class="inset r" aria-hidden="true"><span class="term"><span class="y">$</span> mcp_server<br><span class="y">✓</span> 14 tools</span></span></span>
+      <span class="tag"><span class="pill" data-i18n="hero.role">Applied AI Engineer</span><small data-i18n="hero.school">Final-year engineering student, ISEP Paris</small></span>
+    </h1>
+
+    <div class="cta-row">
+      <span class="email-pill"><span id="email">orlandokodjo@yahoo.com</span><button class="btn btn-dark" id="copy" type="button" data-i18n="hero.copy">Copy email</button></span>
+      <a class="btn" href="https://github.com/orla-ske">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/orlando-kodjo-peter-amen">LinkedIn</a>
+    </div>
+    <p class="copied" id="copied" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<div class="wrap" id="about">
+  <div class="intro">
+    <h2><span data-i18n="about.h">From a messy problem to a live demo, I build the whole system around the model</span> <svg class="spark-inline" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></h2>
+    <div>
+      <p data-i18n="about.p1">I'm Orlando, a final-year engineering student at ISEP in Paris, with about 18 months of shipping software to real users in Ghana, Switzerland and France. <strong>I like problems where the model is only one part of the answer.</strong> Someone still has to get the data in, decide what the model is allowed to do, keep the cost under control, and give people something they can actually use.</p>
+      <p data-i18n="about.p2">I also like the customer side of the job: finding out what the real problem is, delivering, then explaining the result to technical and non-technical people. I've done that for two governments' voter registries and for an eye clinic that now runs on software I built.</p>
+    </div>
+  </div>
+
+  <div class="bento">
+    <div class="card">
+      <span class="card-label" data-i18n="bento.exp.l">Experience</span>
+      <div class="big-fact">18</div>
+      <h3 data-i18n="bento.exp.h">Months shipping to real users</h3>
+      <p data-i18n="bento.exp.p">Government registries, GDPR consent, and a clinic ERP in daily use.</p>
+    </div>
+    <div class="card">
+      <span class="card-label" data-i18n="bento.av.l">Available</span>
+      <div class="big-fact">2027</div>
+      <h3 data-i18n="bento.av.h">From February, for 6 months</h3>
+      <p data-i18n="bento.av.p">End-of-studies internship in Paris. English and French, both C1+.</p>
+    </div>
+    <div class="card steps-panel">
+      <span class="card-label" data-i18n="bento.how">How I work</span>
+      <h3 id="step-title"></h3>
+      <p id="step-text" role="tabpanel" aria-labelledby="step-title"></p>
+      <div class="step-tabs" role="tablist" aria-label="How I work, step by step" data-i18n-label="lbl.steps">
+        <button role="tab" aria-selected="true" data-step="0" data-i18n="step.1">Step 01</button>
+        <button role="tab" aria-selected="false" data-step="1" data-i18n="step.2">Step 02</button>
+        <button role="tab" aria-selected="false" data-step="2" data-i18n="step.3">Step 03</button>
+        <button role="tab" aria-selected="false" data-step="3" data-i18n="step.4">Step 04</button>
+        <button role="tab" aria-selected="false" data-step="4" data-i18n="step.5">Step 05</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="exp.h">Where I've shipped software</h2>
+      <p data-i18n="exp.p">Four roles with real clients, from a bank's servers to government registries and a clinic's front desk. Open one to see what I did.</p>
+    </div>
+
+    <div class="acc">
+      <details open>
+        <summary>
+          <span class="num">01</span>
+          <span><span class="k">GenKey Africa</span><span class="v" data-i18n="exp.gk.role">Software Engineer</span></span>
+          <span class="hide-sm"><span class="k" data-i18n="exp.loc">Location</span><span class="v loc">Accra, Ghana</span></span>
+          <span class="hide-sm"><span class="k" data-i18n="exp.dates">Dates</span><span class="v loc" data-i18n="exp.gk.d">Oct 2024 to Aug 2025</span></span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body" data-i18n="exp.gk.body">
+          <p class="context">Biometric voter registries for two governments, Zimbabwe and the Central African Republic, covering millions of records. I owned the optimisation work end to end, from finding the problem to deploying and tracking the fix.</p>
+          <dl>
+            <dt>Clients</dt>
+            <dd>Cut client-reported incidents by 40%. I analysed recurring error patterns, reworked the exception flows and added tests on the critical cases, then presented the results to the client-facing teams.</dd>
+            <dt>Performance</dt>
+            <dd>Cut processing time by 25% and response time on critical endpoints by 15%, by tuning PostgreSQL queries and Elasticsearch indexes on the full data set.</dd>
+            <dt>Stack</dt>
+            <dd>Java, Spring Boot, PostgreSQL, Elasticsearch, Jenkins, Docker, Grafana</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="num">02</span>
+          <span><span class="k" data-i18n="exp.erp.k">Eye clinic, freelance</span><span class="v" data-i18n="exp.erp.role">Solo developer, clinic ERP</span></span>
+          <span class="hide-sm"><span class="k" data-i18n="exp.loc">Location</span><span class="v loc">Ghana</span></span>
+          <span class="hide-sm"><span class="k" data-i18n="exp.dates">Dates</span><span class="v loc" data-i18n="exp.erp.d">Jun to Sep 2025</span></span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body" data-i18n="exp.erp.body">
+          <p class="context">The clinic ran on paper and there was no spec. I spent two days observing how the staff worked before writing any code.</p>
+          <dl>
+            <dt>What I built</dt>
+            <dd>Patient records, prescriptions and fully traced stock in one platform, built alone in three months.</dd>
+            <dt>Delivery</dt>
+            <dd>Monthly demos with the staff, then deployment and training for everyone who uses it.</dd>
+            <dt>Result</dt>
+            <dd>In production and used every day.</dd>
+            <dt>Stack</dt>
+            <dd>React, Java Spring Boot, PostgreSQL</dd>
+            <dt>Code</dt>
+            <dd><a href="https://github.com/orla-ske/st-lucy-backend">Back end</a> and <a href="https://github.com/orla-ske/stlucy-react">front end</a></dd>
+          </dl>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="num">03</span>
+          <span><span class="k" data-i18n="exp.pr.k">Profila, contract</span><span class="v" data-i18n="exp.pr.role">Backend Engineer</span></span>
+          <span class="hide-sm"><span class="k" data-i18n="exp.loc">Location</span><span class="v loc" data-i18n="exp.pr.loc">Lucerne, Switzerland (remote)</span></span>
+          <span class="hide-sm"><span class="k" data-i18n="exp.dates">Dates</span><span class="v loc" data-i18n="exp.pr.d">Apr to Oct 2024</span></span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body" data-i18n="exp.pr.body">
+          <p class="context">A platform that lets people manage their personal data and consent under GDPR.</p>
+          <dl>
+            <dt>Compliance</dt>
+            <dd>Designed a GraphQL and REST middleware that centralises user consent, working with the product and legal teams. Compliance went up 40%, and the design was adopted without a major rework.</dd>
+            <dt>Sign-in</dt>
+            <dd>Built JWT single sign-on that cut login time by 50%, balancing user experience against the security requirements.</dd>
+            <dt>Stack</dt>
+            <dd>GraphQL, REST, JWT</dd>
+          </dl>
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          <span class="num">04</span>
+          <span><span class="k">Ecobank</span><span class="v" data-i18n="exp.eb.role">Systems Administrator Intern</span></span>
+          <span class="hide-sm"><span class="k" data-i18n="exp.loc">Location</span><span class="v loc">Ghana</span></span>
+          <span class="hide-sm"><span class="k" data-i18n="exp.dates">Dates</span><span class="v loc" data-i18n="exp.eb.d">Jul to Aug 2022</span></span>
+          <span class="toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body" data-i18n="exp.eb.body">
+          <p class="context">My first time working on production systems, in a banking environment.</p>
+          <dl>
+            <dt>What I did</dt>
+            <dd>Administered Red Hat Enterprise Linux servers.</dd>
+            <dt>Stack</dt>
+            <dd>Red Hat Enterprise Linux</dd>
+          </dl>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head center">
+      <h2 data-i18n="proj.h">What I've built, by area</h2>
+      <p data-i18n="proj.p">Pick an area to filter. “Read the story” opens the full write-up: the problem, what I built and the decisions that mattered.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter projects" data-i18n-label="lbl.filters">
+      <button type="button" aria-pressed="true" data-filter="all" data-i18n="f.all">All</button>
+      <button type="button" aria-pressed="false" data-filter="ai" data-i18n="f.ai">AI and ML</button>
+      <button type="button" aria-pressed="false" data-filter="data" data-i18n="f.data">Data</button>
+      <button type="button" aria-pressed="false" data-filter="backend" data-i18n="f.backend">Backend</button>
+      <button type="button" aria-pressed="false" data-filter="systems" data-i18n="f.systems">Systems</button>
+      <button type="button" aria-pressed="false" data-filter="games" data-i18n="f.games">Games</button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="proj" data-tags="ai backend">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">careers URL <b>→</b> scrape <b>→</b> LLM score <b>→</b> digest</span></div>
+        <div class="proj-body">
+          <h3>JobSearchAI</h3>
+          <p data-i18n="c.js">A GenAI agent over a 14-tool MCP server. Scrapes job boards, scores postings against a CV with an LLM and emails a digest.</p>
+          <ul class="chips"><li>Python</li><li>FastAPI</li><li>MCP</li><li>Claude API</li></ul>
+          <div class="actions"><button class="btn btn-yellow" type="button" data-open="d-jobsearch" data-i18n="b.story">Read the story</button><a class="btn" href="https://github.com/orla-ske/Job-Search-AI">Code</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="ai">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">EN FR DE PL <b>→</b> 5 chats each <b>→</b> accuracy <b>→</b> consistency</span></div>
+        <div class="proj-body">
+          <h3 data-i18n="c.ml.h">Does the language you ask in change the answer?</h3>
+          <p data-i18n="c.ml">A multilingual evaluation of an LLM in English, French, German and Polish, presented as a poster at the Weimar Triangle congress at TU Darmstadt.</p>
+          <ul class="chips"><li>LLM evaluation</li><li>EU-MMLU</li><li data-i18n="chip.research">Research</li><li data-i18n="chip.team">Team</li></ul>
+          <div class="actions"><button class="btn btn-yellow" type="button" data-open="d-multi" data-i18n="b.story">Read the story</button><a class="btn" href="poster-weimar-2026.jpg" data-i18n="b.poster">Poster</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="ai">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">.evtx <b>→</b> IForest + OCSVM <b>→</b> alert <b>→</b> supervisor</span></div>
+        <div class="proj-body">
+          <h3>Aegoria CyberSec-AI</h3>
+          <p data-i18n="c.ag">The AI layer of a cybersecurity platform, built for a Capgemini competition. I designed the supervisor that catches a poisoned model.</p>
+          <ul class="chips"><li>scikit-learn</li><li>FastAPI</li><li data-i18n="chip.team">Team</li></ul>
+          <div class="actions"><button class="btn btn-yellow" type="button" data-open="d-aegoria" data-i18n="b.story">Read the story</button><a class="btn" href="https://github.com/orla-ske/ai-model">Code</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="ai">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">WESAD <b>→</b> impute <b>→</b> TimeSHAP <b>→</b> faithfulness</span></div>
+        <div class="proj-body">
+          <h3 data-i18n="c.xai.h">Explainable AI research</h3>
+          <p data-i18n="c.xai">ISEP research on whether TimeSHAP explanations stay faithful, comparing dynamic and mean imputation on time-series health data.</p>
+          <ul class="chips"><li>Python</li><li>TimeSHAP</li><li data-i18n="chip.research">Research</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="data">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">Adzuna <b>→</b> S3 <b>→</b> dbt + DuckDB <b>→</b> Kibana</span></div>
+        <div class="proj-body">
+          <h3 data-i18n="c.pl.h">Developer job market pipeline</h3>
+          <p data-i18n="c.pl">An Airflow pipeline that turns job postings and survey data into salary, demand and remote-work dashboards.</p>
+          <ul class="chips"><li>Airflow</li><li>dbt</li><li>DuckDB</li><li>Elasticsearch</li></ul>
+          <div class="actions"><button class="btn btn-yellow" type="button" data-open="d-pipeline" data-i18n="b.story">Read the story</button><a class="btn" href="https://github.com/orla-ske/actuJob">Code</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="systems">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">source <b>→</b> tokens <b>→</b> AST <b>→</b> semantic checks</span></div>
+        <div class="proj-body">
+          <h3 data-i18n="c.cp.h">Compiler front end</h3>
+          <p data-i18n="c.cp">Lexer, recursive-descent parser and semantic analysis for a C-like language, with clear errors at every phase.</p>
+          <ul class="chips"><li>C++17</li><li>Flex</li><li>Bison</li></ul>
+          <div class="actions"><button class="btn btn-yellow" type="button" data-open="d-compiler" data-i18n="b.story">Read the story</button><a class="btn" href="https://github.com/orla-ske/Compiler-Design">Code</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="backend">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow" data-i18n="flow.erp">2 days observing <b>→</b> ERP <b>→</b> daily use</span></div>
+        <div class="proj-body">
+          <h3 data-i18n="c.erp.h">Eye clinic ERP</h3>
+          <p data-i18n="c.erp">Built alone in three months, from two days of observation to daily use at a clinic in Ghana. See Experience for the full story.</p>
+          <ul class="chips"><li>React</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+          <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/st-lucy-backend">Code</a><a class="btn" href="https://github.com/orla-ske/stlucy-react" data-i18n="b.front">Front end</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="systems">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">log line <b>→</b> SHA-256 tree <b>→</b> proof <b>→</b> audit</span></div>
+        <div class="proj-body">
+          <h3 data-i18n="c.mk.h">Merkle trees for audit logs</h3>
+          <p data-i18n="c.mk">Append-only log with membership and consistency proofs, so an auditor can verify the server without trusting it. I wrote the tree and proof package.</p>
+          <ul class="chips"><li>Python</li><li data-i18n="chip.crypto">Cryptography</li><li data-i18n="chip.team">Team</li></ul>
+          <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/Merkle-Trees">Code</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="backend data">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">event <b>→</b> Redis queue <b>→</b> worker <b>→</b> Postgres</span></div>
+        <div class="proj-body">
+          <h3 data-i18n="c.ev.h">Event processing platform</h3>
+          <p data-i18n="c.ev">Events queued in Redis, aggregated by a worker, with spike detection on top. Deployed to Azure through CI/CD.</p>
+          <ul class="chips"><li>Java</li><li>Redis</li><li>Azure</li><li>GitHub Actions</li></ul>
+          <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/SpringActuatorMetrics">Code</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-tags="games">
+        <div class="screen" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="flow">ticket <b>→</b> part <b>→</b> tool <b>→</b> payout</span></div>
+        <div class="proj-body">
+          <h3>Pit Panic</h3>
+          <p data-i18n="c.pp">Couch co-op garage game for one to four players, with a twelve-shift story mode and an endless mode.</p>
+          <ul class="chips"><li>Godot 4</li><li>GDScript</li></ul>
+          <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/pit-panic">Code</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="services">
+      <div class="intro-cell">
+        <h2 data-i18n="sk.h">What I can bring to your team</h2>
+        <p data-i18n="sk.p">The highlighted card is what I want to do most. The other three are what make it work for a real customer.</p>
+      </div>
+      <div class="card svc hl">
+        <span class="card-label" data-i18n="sk.1.l">Main focus</span>
+        <h3 data-i18n="sk.1.h">GenAI apps and agents</h3>
+        <p data-i18n="sk.1.p">LLM APIs, tool calling, MCP servers, agent guardrails, prompt design and caching, usage caps, RAG. I work daily with Claude Code and Cursor.</p>
+        <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </div>
+      <div class="card svc">
+        <span class="card-label" data-i18n="sk.2.l">Machine learning</span>
+        <h3 data-i18n="sk.2.h">Models you can check</h3>
+        <p data-i18n="sk.2.p">Anomaly detection, online learning, model monitoring with KS tests and canary trends, explainability with TimeSHAP.</p>
+        <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </div>
+      <div class="card svc">
+        <span class="card-label" data-i18n="sk.3.l">Engineering</span>
+        <h3 data-i18n="sk.3.h">Systems that hold up at scale</h3>
+        <p data-i18n="sk.3.p">Python (FastAPI, pytest), Java (Spring Boot, JPA, Maven), React, TypeScript, Vue.js, PostgreSQL, Elasticsearch, Docker, Jenkins, Grafana, Azure, AWS, Linux.</p>
+        <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </div>
+      <div class="card svc">
+        <span class="card-label" data-i18n="sk.4.l">Customers</span>
+        <h3 data-i18n="sk.4.h">Working with clients</h3>
+        <p data-i18n="sk.4.p">Observing how people work, gathering requirements, demoing, presenting results to client-facing teams, training users. English and French, both C1+.</p>
+        <span class="arrow" aria-hidden="true"><svg><use href="#arrow"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="ed.h">Education and recognition</h2>
+    </div>
+    <div class="edu">
+      <div class="card">
+        <span class="card-label" data-i18n="ed.l">Education</span>
+        <ul>
+          <li data-i18n="ed.isep">
+            <span class="when">2025 to 2027</span>
+            <h3>ISEP, Paris</h3>
+            <p>Diplôme d'ingénieur (Master's level) in Software Engineering, graduating September 2027. Software architecture, algorithms, AI, big data with Spark, Airflow and Elasticsearch, distributed databases, cybersecurity.</p>
+          </li>
+          <li data-i18n="ed.ash">
+            <span class="when">2019 to 2023</span>
+            <h3>Ashesi University, Ghana</h3>
+            <p>BSc in Computer Engineering. Capstone: making pulse oximeters accurate for patients with darker skin, covering both the hardware design and the algorithm.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="card-label" data-i18n="rc.l">Recognition</span>
+        <ul>
+          <li data-i18n="rc.meta">
+            <span class="when">2026</span>
+            <h3>Meta delegate, GPAI Simuvaction on AI</h3>
+            <p>Represented Meta in an international simulation of the Global Partnership on AI with delegates from more than 20 countries. <span class="award">Won the “Champion of Inclusion and Equality” award.</span></p>
+          </li>
+          <li data-i18n="rc.wt">
+            <span class="when">Sep 2026</span>
+            <h3>Weimar Triangle Student Congress</h3>
+            <p>AI and science communication, TU Darmstadt. Co-authored a poster on whether the language you ask in changes how well an AI answers. <a href="poster-weimar-2026.jpg">See the poster</a>.</p>
+          </li>
+          <li data-i18n="rc.rt">
+            <h3>Racing Team ISEP</h3>
+            <p>Graphic design lead for the school's racing team.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog class="detail" id="d-jobsearch" aria-labelledby="d-jobsearch-t">
+  <div class="detail-inner">
+    <div class="detail-head"><div><h2 id="d-jobsearch-t">JobSearchAI</h2><p data-i18n="dj.m">2026, solo. Python, FastAPI, SQLModel, Claude API, MCP</p></div><button class="btn close" type="button" aria-label="Close" data-i18n-label="close">×</button></div>
+    <dl data-i18n="dj.dl">
+      <dt>Problem</dt>
+      <dd>Checking dozens of company career pages by hand every day, then guessing which postings are worth applying to.</dd>
+      <dt>What I built</dt>
+      <dd><ul>
+        <li>Scrapers for Greenhouse, Lever, Ashby and SmartRecruiters, one adapter each. You paste any careers URL, and the board type and token are worked out from it.</li>
+        <li>An LLM scorer that grades each posting against a CV from 0 to 100, with a breakdown, matched skills, gaps and a recommendation.</li>
+        <li>A twice-daily scrape, score and email digest. Board errors always get sent, so a broken board doesn't go unnoticed for a week.</li>
+        <li>The same services exposed twice: as a FastAPI HTTP API and as a 14-tool MCP server, so an agent can do things like <em>“score the top 10 against my CV”</em>.</li>
+      </ul></dd>
+      <dt>Decisions</dt>
+      <dd>The CV is sent as the cached prompt prefix, so scoring N jobs only pays for the CV once. Each run has a cap on API calls. Read-only tools are annotated and the destructive one is explicitly marked, to control what the agent can change. Covered by a pytest suite.</dd>
+      <dt>Next</dt>
+      <dd>A RAG layer, so the agent grounds its answers in retrieved documents instead of the model's memory.</dd>
+    </dl>
+    <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/Job-Search-AI" data-i18n="b.code">View code</a></div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="d-multi" aria-labelledby="d-multi-t">
+  <div class="detail-inner">
+    <div class="detail-head"><div><h2 id="d-multi-t" data-i18n="dm.t">Culture, language and complexity in AI reasoning</h2><p data-i18n="dm.m">September 2026, with Saïd Chaoui and Esther Mangani. Pilot experiment for the Weimar Triangle Student Congress, TU Darmstadt.</p></div><button class="btn close" type="button" aria-label="Close" data-i18n-label="close">×</button></div>
+    <dl data-i18n="dm.dl">
+      <dt>Question</dt>
+      <dd>Does the language you ask in change how well an AI answers? Many multilingual benchmarks are translated from English, and few cover Polish, so a citizen asking in Polish may not get the answer a citizen asking in English gets.</dd>
+      <dt>Method</dt>
+      <dd><ul>
+        <li>8 official EU-MMLU science questions, with the same text in English, French, German and Polish from EU translators. Each was labelled <em>direct</em> (one fact) or <em>multistep</em> (two or more steps) before any run.</li>
+        <li>8 euandi 2024 policy statements, to see whether the AI's position moves with the language.</li>
+        <li>5 fresh chats per question and language on ChatGPT: 197 answers logged out of 320 planned.</li>
+      </ul></dd>
+      <dt>My part</dt>
+      <dd>I ran the tests together with Saïd: each question put to the model in a fresh chat, five times per language.</dd>
+      <dt>Results</dt>
+      <dd><ul>
+        <li>Simple questions: 100% right in every language.</li>
+        <li>Multistep questions: 85% in Polish, 80% in French, 75% in English, 70% in German.</li>
+        <li>On the hardest question, asking in English or German never gave the right answer, while asking in Polish did 3 times out of 5. English is not a safe default.</li>
+        <li>On the policy statements in French, the model answered “no opinion” 38 times out of 38.</li>
+      </ul></dd>
+      <dt>Limits</dt>
+      <dd>One model, 16 items, a pilot. The multistep gap rests mostly on one question, so it's a signal, not a proof.</dd>
+      <dt>Takeaway</dt>
+      <dd>Test AI in every language your users speak, use official translations to compare fairly, and measure consistency across repeated chats, not just accuracy.</dd>
+    </dl>
+    <div class="actions"><a class="btn btn-yellow" href="poster-weimar-2026.jpg" data-i18n="b.viewposter">View the poster</a></div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="d-aegoria" aria-labelledby="d-aegoria-t">
+  <div class="detail-inner">
+    <div class="detail-head"><div><h2 id="d-aegoria-t">Aegoria CyberSec-AI</h2><p data-i18n="da.m">March 2026, team project for a Capgemini competition. Python, scikit-learn, FastAPI</p></div><button class="btn close" type="button" aria-label="Close" data-i18n-label="close">×</button></div>
+    <dl data-i18n="da.dl">
+      <dt>Problem</dt>
+      <dd>Spot abnormal behaviour in large volumes of system logs in real time, aiming for under 5 ms per event. A model that keeps learning online can also be quietly poisoned by an attacker.</dd>
+      <dt>What we built</dt>
+      <dd><ul>
+        <li>A parser that auto-detects Windows <code>.evtx</code> and JSON logs and normalises them.</li>
+        <li>Online anomaly detection over 29 features: an Isolation Forest retrained every 200 events plus an SGD one-class SVM updated on every event.</li>
+        <li>A rule engine for 18 MITRE ATT&amp;CK techniques, such as Mimikatz, encoded PowerShell and LSASS access.</li>
+      </ul></dd>
+      <dt>My part</dt>
+      <dd>On my own initiative, I designed the supervisor model that watches the detection model. It combines four weighted tests, including a Kolmogorov–Smirnov test and a canary trend, and freezes or rolls back the model automatically when it looks poisoned.</dd>
+    </dl>
+    <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/ai-model" data-i18n="b.code">View code</a></div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="d-pipeline" aria-labelledby="d-pipeline-t">
+  <div class="detail-inner">
+    <div class="detail-head"><div><h2 id="d-pipeline-t" data-i18n="c.pl.h">Developer job market pipeline</h2><p>2026. Python, Airflow, dbt, DuckDB, Elasticsearch, Kibana, Docker</p></div><button class="btn close" type="button" aria-label="Close" data-i18n-label="close">×</button></div>
+    <dl data-i18n="dp.dl">
+      <dt>Problem</dt>
+      <dd>Which skills actually pay, and how remote-friendly each country is, using real postings instead of anecdotes.</dd>
+      <dt>What I built</dt>
+      <dd>An Airflow pipeline that ingests Adzuna job postings from five countries along with the Stack Overflow 2024 survey. It lands the raw files in S3 (LocalStack), models them with dbt on DuckDB into salary-by-skill, demand and remote-ratio tables, and indexes those into Elasticsearch for Kibana dashboards. The whole stack runs in Docker.</dd>
+      <dt>Decisions</dt>
+      <dd>Every step is idempotent, so the DAG can be rerun safely. <a href="https://github.com/orla-ske/actujob-alt">A second version</a> does the transforms in pandas, with a guide for moving them to Spark.</dd>
+    </dl>
+    <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/actuJob" data-i18n="b.code">View code</a></div>
+  </div>
+</dialog>
+
+<dialog class="detail" id="d-compiler" aria-labelledby="d-compiler-t">
+  <div class="detail-inner">
+    <div class="detail-head"><div><h2 id="d-compiler-t" data-i18n="c.cp.h">Compiler front end</h2><p data-i18n="dc.m">2026, solo. C++17, Flex, Bison, CMake</p></div><button class="btn close" type="button" aria-label="Close" data-i18n-label="close">×</button></div>
+    <dl data-i18n="dc.dl">
+      <dt>Problem</dt>
+      <dd>Turn source code for a C-like teaching language into a checked syntax tree, with errors a person can act on.</dd>
+      <dt>What I built</dt>
+      <dd>A Flex lexer, a hand-written recursive-descent parser (plus an alternative Bison grammar that builds the same tree), Graphviz AST output, and semantic analysis for scopes, types, constants, array bounds and loop rules.</dd>
+      <dt>Decisions</dt>
+      <dd>Every phase reports errors with line numbers instead of stopping at the first one. Code generation to NASM is in progress.</dd>
+    </dl>
+    <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/Compiler-Design" data-i18n="b.code">View code</a></div>
+  </div>
+</dialog>
+
+<footer class="closing" id="contact">
+  <div class="wrap">
+    <svg class="spark s1" aria-hidden="true"><use href="#star"/></svg>
+    <h2 data-i18n="ft.h">Got a problem?<br>Let's ship it.</h2>
+    <p data-i18n="ft.p">I'm looking for a 6-month Applied AI internship in Paris, starting February 2027. Email me, or read the code first.</p>
+    <div class="row">
+      <a class="btn btn-yellow" href="mailto:orlandokodjo@yahoo.com" data-i18n="ft.mail">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/orlando-kodjo-peter-amen">LinkedIn</a>
+      <a class="btn" href="https://github.com/orla-ske">GitHub</a>
+    </div>
+    <div class="foot"><span>Orlando Kodjo, Paris</span><span data-i18n="ft.built">Built by hand in HTML and CSS</span></div>
+  </div>
+</footer>
+
+<script>
+  // ---------- French translations (English lives in the HTML above) ----------
+  const FR = {
+    "nav.home": "Accueil", "nav.about": "À propos", "nav.exp": "Expérience", "nav.proj": "Projets", "nav.skills": "Compétences", "nav.contact": "Me contacter",
+    "hero.hello": "Bonjour, je suis Orlando Kodjo",
+    "hero.l1": "De l'IA livrée", "hero.l2": "à de vrais", "hero.l3": "utilisateurs",
+    "hero.role": "Ingénieur IA appliquée", "hero.school": "Élève ingénieur en dernière année, ISEP Paris",
+    "hero.copy": "Copier l'e-mail",
+    "about.h": "D'un problème mal défini à une démo qui tourne, je construis tout le système autour du modèle",
+    "about.p1": "Je suis Orlando, élève ingénieur en dernière année à l'ISEP, à Paris, avec environ 18 mois d'expérience à livrer du logiciel à de vrais utilisateurs au Ghana, en Suisse et en France. <strong>J'aime les problèmes où le modèle n'est qu'une partie de la réponse.</strong> Il faut encore faire entrer les données, décider de ce que le modèle a le droit de faire, maîtriser les coûts et donner aux gens un outil qu'ils utilisent vraiment.",
+    "about.p2": "J'aime aussi le côté client du métier : comprendre le vrai problème, livrer, puis expliquer le résultat à des publics techniques comme non techniques. Je l'ai fait pour les registres électoraux de deux gouvernements, et pour une clinique ophtalmologique qui tourne aujourd'hui sur un logiciel que j'ai construit.",
+    "bento.exp.l": "Expérience", "bento.exp.h": "Mois à livrer à de vrais utilisateurs", "bento.exp.p": "Registres gouvernementaux, consentement RGPD et un ERP de clinique utilisé au quotidien.",
+    "bento.av.l": "Disponible", "bento.av.h": "À partir de février, pour 6 mois", "bento.av.p": "Stage de fin d'études à Paris. Anglais et français, niveau C1+.",
+    "bento.how": "Ma méthode",
+    "step.1": "Étape 01", "step.2": "Étape 02", "step.3": "Étape 03", "step.4": "Étape 04", "step.5": "Étape 05",
+    "exp.h": "Là où j'ai livré du logiciel",
+    "exp.p": "Quatre postes avec de vrais clients, des serveurs d'une banque aux registres d'État et à l'accueil d'une clinique. Ouvrez-en un pour voir ce que j'ai fait.",
+    "exp.loc": "Lieu", "exp.dates": "Dates",
+    "exp.gk.role": "Ingénieur logiciel", "exp.gk.d": "Oct. 2024 à août 2025",
+    "exp.gk.body": `<p class="context">Registres électoraux biométriques pour deux gouvernements, le Zimbabwe et la République centrafricaine, soit plusieurs millions d'enregistrements. J'ai porté l'optimisation de bout en bout, de l'identification du problème au déploiement et au suivi du correctif.</p>
+      <dl><dt>Clients</dt><dd>Réduction de 40 % des incidents remontés par les clients : analyse des erreurs récurrentes, refonte des flux d'exception et tests sur les cas critiques, puis présentation des résultats aux équipes en contact avec les clients.</dd>
+      <dt>Performance</dt><dd>Temps de traitement réduit de 25 % et temps de réponse des endpoints critiques de 15 %, grâce à l'optimisation des requêtes PostgreSQL et des index Elasticsearch sur l'ensemble des données.</dd>
+      <dt>Stack</dt><dd>Java, Spring Boot, PostgreSQL, Elasticsearch, Jenkins, Docker, Grafana</dd></dl>`,
+    "exp.erp.k": "Clinique ophtalmologique, freelance", "exp.erp.role": "Développeur seul, ERP de clinique", "exp.erp.d": "Juin à sept. 2025",
+    "exp.erp.body": `<p class="context">La clinique fonctionnait sur papier, sans cahier des charges. J'ai passé deux jours à observer le travail du personnel avant d'écrire la moindre ligne de code.</p>
+      <dl><dt>Ce que j'ai construit</dt><dd>Dossiers patients, ordonnances et stock entièrement tracé dans une seule plateforme, développée seul en trois mois.</dd>
+      <dt>Livraison</dt><dd>Démos mensuelles avec le personnel, puis déploiement et formation de tous les utilisateurs.</dd>
+      <dt>Résultat</dt><dd>En production et utilisé tous les jours.</dd>
+      <dt>Stack</dt><dd>React, Java Spring Boot, PostgreSQL</dd>
+      <dt>Code</dt><dd><a href="https://github.com/orla-ske/st-lucy-backend">Back end</a> et <a href="https://github.com/orla-ske/stlucy-react">front end</a></dd></dl>`,
+    "exp.pr.k": "Profila, contrat", "exp.pr.role": "Ingénieur backend", "exp.pr.loc": "Lucerne, Suisse (à distance)", "exp.pr.d": "Avr. à oct. 2024",
+    "exp.pr.body": `<p class="context">Une plateforme qui permet à chacun de gérer ses données personnelles et son consentement au titre du RGPD.</p>
+      <dl><dt>Conformité</dt><dd>Conception d'un middleware GraphQL et REST qui centralise le consentement des utilisateurs, avec les équipes produit et juridique. Conformité en hausse de 40 %, solution adoptée sans refonte majeure.</dd>
+      <dt>Connexion</dt><dd>Mise en place d'un SSO par JWT qui a réduit de 50 % le temps de connexion, en conciliant expérience utilisateur et exigences de sécurité.</dd>
+      <dt>Stack</dt><dd>GraphQL, REST, JWT</dd></dl>`,
+    "exp.eb.role": "Stagiaire administrateur systèmes", "exp.eb.d": "Juil. à août 2022",
+    "exp.eb.body": `<p class="context">Ma première expérience sur des systèmes en production, dans un environnement bancaire.</p>
+      <dl><dt>Ce que j'ai fait</dt><dd>Administration de serveurs Red Hat Enterprise Linux.</dd>
+      <dt>Stack</dt><dd>Red Hat Enterprise Linux</dd></dl>`,
+    "proj.h": "Ce que j'ai construit, par domaine",
+    "proj.p": "Choisissez un domaine pour filtrer. « Lire l'histoire » ouvre le récit complet : le problème, ce que j'ai construit et les choix qui ont compté.",
+    "f.all": "Tout", "f.ai": "IA et ML", "f.data": "Data", "f.backend": "Backend", "f.systems": "Systèmes", "f.games": "Jeux",
+    "b.story": "Lire l'histoire", "b.front": "Front end", "b.code": "Voir le code",
+    "chip.team": "Équipe", "chip.research": "Recherche", "chip.crypto": "Cryptographie",
+    "c.js": "Un agent GenAI sur un serveur MCP de 14 outils. Il collecte les offres d'emploi, les note par rapport à un CV avec un LLM et envoie un récapitulatif par e-mail.",
+    "c.ag": "La couche IA d'une plateforme de cybersécurité, conçue pour un concours Capgemini. J'ai conçu le superviseur qui détecte un modèle empoisonné.",
+    "c.xai.h": "Recherche en IA explicable",
+    "c.xai": "Recherche à l'ISEP sur la fidélité des explications TimeSHAP, en comparant imputation dynamique et imputation par la moyenne sur des séries temporelles de santé.",
+    "c.pl.h": "Pipeline du marché de l'emploi tech",
+    "c.pl": "Un pipeline Airflow qui transforme des offres d'emploi et des données d'enquête en tableaux de bord sur les salaires, la demande et le télétravail.",
+    "c.cp.h": "Front end de compilateur",
+    "c.cp": "Analyseur lexical, parseur à descente récursive et analyse sémantique pour un langage proche du C, avec des erreurs claires à chaque étape.",
+    "c.erp.h": "ERP de clinique ophtalmologique",
+    "c.erp": "Développé seul en trois mois, de deux jours d'observation à un usage quotidien dans une clinique au Ghana. Le détail est dans Expérience.",
+    "c.mk.h": "Arbres de Merkle pour journaux d'audit",
+    "c.mk": "Journal en ajout seul avec preuves d'appartenance et de cohérence, pour qu'un auditeur vérifie le serveur sans lui faire confiance. J'ai écrit l'arbre et le module de preuves.",
+    "c.ev.h": "Plateforme de traitement d'événements",
+    "c.ev": "Événements mis en file dans Redis, agrégés par un worker, avec détection de pics. Déployée sur Azure via CI/CD.",
+    "c.pp": "Jeu coopératif en local de garage automobile, de un à quatre joueurs, avec un mode histoire en douze services et un mode sans fin.",
+    "sk.h": "Ce que je peux apporter à votre équipe",
+    "sk.p": "La carte en jaune, c'est ce que je veux faire avant tout. Les trois autres, c'est ce qui le fait fonctionner pour un vrai client.",
+    "sk.1.l": "Priorité", "sk.1.h": "Applications GenAI et agents",
+    "sk.1.p": "API de LLM, appel d'outils, serveurs MCP, garde-fous pour agents, conception et mise en cache de prompts, plafonds d'usage, RAG. J'utilise Claude Code et Cursor au quotidien.",
+    "sk.2.l": "Machine learning", "sk.2.h": "Des modèles qu'on peut vérifier",
+    "sk.2.p": "Détection d'anomalies, apprentissage en ligne, surveillance de modèles par tests KS et tendances canari, explicabilité avec TimeSHAP.",
+    "sk.3.l": "Ingénierie", "sk.3.h": "Des systèmes qui tiennent la charge",
+    "sk.3.p": "Python (FastAPI, pytest), Java (Spring Boot, JPA, Maven), React, TypeScript, Vue.js, PostgreSQL, Elasticsearch, Docker, Jenkins, Grafana, Azure, AWS, Linux.",
+    "sk.4.l": "Clients", "sk.4.h": "Travailler avec les clients",
+    "sk.4.p": "Observer le travail des équipes, recueillir les besoins, faire des démos, présenter les résultats aux équipes en contact client, former les utilisateurs. Anglais et français, niveau C1+.",
+    "ed.h": "Formation et distinctions", "ed.l": "Formation",
+    "ed.isep": `<span class="when">2025 à 2027</span><h3>ISEP, Paris</h3><p>Diplôme d'ingénieur (niveau master) en génie logiciel, diplôme prévu en septembre 2027. Architecture logicielle, algorithmique, IA, big data avec Spark, Airflow et Elasticsearch, bases de données distribuées, cybersécurité.</p>`,
+    "ed.ash": `<span class="when">2019 à 2023</span><h3>Ashesi University, Ghana</h3><p>Licence (BSc) en génie informatique. Projet de fin d'études : rendre les oxymètres de pouls fiables pour les patients à la peau foncée, de la conception matérielle à l'algorithme.</p>`,
+    "rc.l": "Distinctions",
+    "rc.meta": `<span class="when">2026</span><h3>Délégué de Meta, GPAI Simuvaction on AI</h3><p>Représentation de Meta dans une simulation internationale du Partenariat mondial sur l'IA, avec des délégués de plus de 20 pays. <span class="award">Lauréat du prix « Champion de l'inclusion et de l'égalité ».</span></p>`,
+    "rc.wt": `<span class="when">2026</span><h3>Congrès étudiant du Triangle de Weimar</h3><p>IA et communication scientifique, TU Darmstadt. Co-auteur d'un poster sur l'influence de la langue de la question sur la qualité des réponses d'une IA. <a href="poster-weimar-2026.jpg">Voir le poster</a>.</p>`,
+    "c.ml.h": "La langue de la question change-t-elle la réponse ?",
+    "c.ml": "Une évaluation multilingue d'un LLM en anglais, français, allemand et polonais, présentée sous forme de poster au congrès du Triangle de Weimar à la TU Darmstadt.",
+    "b.poster": "Poster", "b.viewposter": "Voir le poster",
+    "dm.t": "Culture, langue et complexité dans le raisonnement de l'IA",
+    "dm.m": "Septembre 2026, avec Saïd Chaoui et Esther Mangani. Expérience pilote pour le congrès étudiant du Triangle de Weimar, TU Darmstadt.",
+    "dm.dl": `<dt>Question</dt><dd>La langue dans laquelle on pose une question change-t-elle la qualité de la réponse d'une IA ? Beaucoup de benchmarks multilingues sont traduits de l'anglais et peu couvrent le polonais : un citoyen qui pose sa question en polonais n'obtient pas forcément la réponse qu'obtient un citoyen qui la pose en anglais.</dd>
+      <dt>Méthode</dt><dd><ul>
+        <li>8 questions scientifiques officielles d'EU-MMLU, avec le même texte en anglais, français, allemand et polonais issu des traducteurs de l'UE. Chacune a été classée <em>directe</em> (un seul fait) ou <em>multi-étapes</em> (deux étapes ou plus) avant tout essai.</li>
+        <li>8 prises de position politiques d'euandi 2024, pour voir si la position de l'IA varie selon la langue.</li>
+        <li>5 nouvelles conversations par question et par langue sur ChatGPT : 197 réponses enregistrées sur 320 prévues.</li>
+      </ul></dd>
+      <dt>Ma part</dt><dd>J'ai mené les tests avec Saïd : chaque question posée au modèle dans une nouvelle conversation, cinq fois par langue.</dd>
+      <dt>Résultats</dt><dd><ul>
+        <li>Questions simples : 100 % de bonnes réponses dans toutes les langues.</li>
+        <li>Questions multi-étapes : 85 % en polonais, 80 % en français, 75 % en anglais, 70 % en allemand.</li>
+        <li>Sur la question la plus difficile, l'anglais et l'allemand n'ont jamais donné la bonne réponse, le polonais l'a donnée 3 fois sur 5. L'anglais n'est pas un choix sûr par défaut.</li>
+        <li>Sur les prises de position en français, le modèle a répondu « sans opinion » 38 fois sur 38.</li>
+      </ul></dd>
+      <dt>Limites</dt><dd>Un seul modèle, 16 questions, une expérience pilote. L'écart en multi-étapes repose surtout sur une question : c'est un signal, pas une preuve.</dd>
+      <dt>À retenir</dt><dd>Tester l'IA dans toutes les langues de ses utilisateurs, s'appuyer sur des traductions officielles pour comparer équitablement, et mesurer la cohérence entre conversations répétées, pas seulement la justesse.</dd>`,
+    "rc.rt": `<h3>Racing Team ISEP</h3><p>Responsable design graphique de l'écurie de l'école.</p>`,
+    "dj.m": "2026, en solo. Python, FastAPI, SQLModel, Claude API, MCP",
+    "dj.dl": `<dt>Problème</dt><dd>Consulter chaque jour à la main des dizaines de pages carrières, puis deviner quelles offres valent une candidature.</dd>
+      <dt>Ce que j'ai construit</dt><dd><ul>
+        <li>Des scrapers pour Greenhouse, Lever, Ashby et SmartRecruiters, un adaptateur par plateforme. On colle n'importe quelle URL carrières, et le type de plateforme et l'identifiant sont déduits automatiquement.</li>
+        <li>Un évaluateur LLM qui note chaque offre de 0 à 100 par rapport à un CV, avec le détail, les compétences correspondantes, les manques et une recommandation.</li>
+        <li>Une collecte, une notation et un e-mail récapitulatif deux fois par jour. Les erreurs de plateforme sont toujours envoyées, pour qu'une source cassée ne passe pas inaperçue pendant une semaine.</li>
+        <li>Les mêmes services exposés deux fois : en API HTTP FastAPI et en serveur MCP de 14 outils, pour qu'un agent puisse par exemple <em>« noter les 10 meilleures offres par rapport à mon CV »</em>.</li>
+      </ul></dd>
+      <dt>Choix</dt><dd>Le CV est envoyé comme préfixe de prompt mis en cache : noter N offres ne coûte le CV qu'une fois. Chaque exécution a un plafond d'appels API. Les outils en lecture seule sont annotés et l'outil destructif est explicitement signalé, pour contrôler ce que l'agent peut modifier. Couvert par une suite pytest.</dd>
+      <dt>Ensuite</dt><dd>Une couche RAG, pour que l'agent appuie ses réponses sur des documents récupérés plutôt que sur la mémoire du modèle.</dd>`,
+    "da.m": "Mars 2026, projet d'équipe pour un concours Capgemini. Python, scikit-learn, FastAPI",
+    "da.dl": `<dt>Problème</dt><dd>Repérer en temps réel des comportements anormaux dans de gros volumes de journaux système, avec un objectif de moins de 5 ms par événement. Un modèle qui apprend en continu peut aussi être discrètement empoisonné par un attaquant.</dd>
+      <dt>Ce que nous avons construit</dt><dd><ul>
+        <li>Un parseur qui détecte automatiquement les journaux Windows <code>.evtx</code> et JSON et les normalise.</li>
+        <li>Une détection d'anomalies en ligne sur 29 variables : une Isolation Forest réentraînée tous les 200 événements et un SVM à une classe (SGD) mis à jour à chaque événement.</li>
+        <li>Un moteur de règles pour 18 techniques MITRE ATT&amp;CK, comme Mimikatz, PowerShell encodé ou l'accès à LSASS.</li>
+      </ul></dd>
+      <dt>Ma part</dt><dd>De ma propre initiative, j'ai conçu le modèle superviseur qui surveille le modèle de détection. Il combine quatre tests pondérés, dont un test de Kolmogorov–Smirnov et une tendance canari, et gèle ou restaure automatiquement le modèle lorsqu'il semble empoisonné.</dd>`,
+    "dp.dl": `<dt>Problème</dt><dd>Quelles compétences paient vraiment, et quelle place chaque pays fait au télétravail, à partir de vraies offres plutôt que d'anecdotes.</dd>
+      <dt>Ce que j'ai construit</dt><dd>Un pipeline Airflow qui ingère les offres Adzuna de cinq pays et l'enquête Stack Overflow 2024. Il dépose les fichiers bruts dans S3 (LocalStack), les modélise avec dbt sur DuckDB en tables de salaire par compétence, de demande et de part de télétravail, puis les indexe dans Elasticsearch pour des tableaux de bord Kibana. Toute la stack tourne dans Docker.</dd>
+      <dt>Choix</dt><dd>Chaque étape est idempotente : le DAG peut être relancé sans risque. <a href="https://github.com/orla-ske/actujob-alt">Une seconde version</a> fait les transformations en pandas, avec un guide pour passer à Spark.</dd>`,
+    "dc.m": "2026, en solo. C++17, Flex, Bison, CMake",
+    "dc.dl": `<dt>Problème</dt><dd>Transformer le code source d'un langage pédagogique proche du C en arbre syntaxique vérifié, avec des erreurs sur lesquelles on peut agir.</dd>
+      <dt>Ce que j'ai construit</dt><dd>Un analyseur lexical Flex, un parseur à descente récursive écrit à la main (plus une grammaire Bison alternative qui construit le même arbre), une sortie Graphviz de l'AST et une analyse sémantique des portées, types, constantes, bornes de tableaux et règles de boucle.</dd>
+      <dt>Choix</dt><dd>Chaque phase signale les erreurs avec leur numéro de ligne au lieu de s'arrêter à la première. La génération de code NASM est en cours.</dd>`,
+    "ft.h": "Un problème ?<br>On le résout.",
+    "ft.p": "Je cherche un stage de fin d'études de 6 mois en IA appliquée à Paris, à partir de février 2027. Écrivez-moi, ou lisez d'abord le code.",
+    "ft.mail": "M'écrire", "ft.built": "Fait main en HTML et CSS",
+    "close": "Fermer", "lbl.nav": "Navigation principale", "lbl.filters": "Filtrer les projets", "lbl.steps": "Ma méthode, étape par étape",
+    "flow.erp": "2 jours d'observation <b>→</b> ERP <b>→</b> usage quotidien"
+  };
+
+  const STEPS = {
+    en: [
+      ["01 Understand the problem", "Watch how people work and write down what “done” looks like before choosing any model. At the clinic, I spent two days observing before writing a line of code."],
+      ["02 Get the data in", "Scrapers, APIs or log parsers that normalise whatever the source gives me, and fail loudly when the source changes."],
+      ["03 Pick the simplest model that works", "Sometimes that's an LLM with a good prompt, sometimes an Isolation Forest, sometimes 18 plain rules. Then I measure it."],
+      ["04 Build the interface", "An API, an MCP server, an email or a dashboard: whatever the person already uses. Cost and safety limits go in from the start."],
+      ["05 Demo and explain", "Show it working end to end, early, and explain the result in the client's terms. Real feedback beats a perfect component nobody has tried."]
+    ],
+    fr: [
+      ["01 Comprendre le problème", "Observer comment les gens travaillent et écrire ce que « terminé » veut dire avant de choisir un modèle. À la clinique, j'ai passé deux jours à observer avant d'écrire une ligne de code."],
+      ["02 Faire entrer les données", "Scrapers, API ou parseurs de journaux qui normalisent ce que la source fournit, et qui échouent bruyamment quand la source change."],
+      ["03 Choisir le modèle le plus simple qui marche", "Parfois un LLM avec un bon prompt, parfois une Isolation Forest, parfois 18 règles toutes simples. Ensuite, je mesure."],
+      ["04 Construire l'interface", "Une API, un serveur MCP, un e-mail ou un tableau de bord : ce que la personne utilise déjà. Les limites de coût et de sécurité sont là dès le départ."],
+      ["05 Montrer et expliquer", "Montrer tôt que tout fonctionne de bout en bout, et expliquer le résultat dans les termes du client. Un vrai retour vaut mieux qu'un composant parfait que personne n'a essayé."]
+    ]
+  };
+  const MSG = {
+    en: { copied: "Email copied to your clipboard.", failed: "Copy failed. Select the address and copy it manually.", toggle: "Lire en français" },
+    fr: { copied: "E-mail copié dans le presse-papiers.", failed: "La copie a échoué. Sélectionnez l'adresse et copiez-la à la main.", toggle: "Read in English" }
+  };
+
+  // ---------- Language switching ----------
+  const i18nEls = document.querySelectorAll('[data-i18n]');
+  i18nEls.forEach(el => { el.dataset.en = el.innerHTML; });
+  const labelEls = document.querySelectorAll('[data-i18n-label]');
+  labelEls.forEach(el => { el.dataset.enLabel = el.getAttribute('aria-label'); });
+  let lang = 'en', step = 0;
+
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    i18nEls.forEach(el => {
+      const k = el.dataset.i18n;
+      if (l === 'fr' && !(k in FR)) console.warn('Missing French text for', k);
+      el.innerHTML = l === 'fr' && k in FR ? FR[k] : el.dataset.en;
+    });
+    labelEls.forEach(el => el.setAttribute('aria-label', l === 'fr' ? FR[el.dataset.i18nLabel] : el.dataset.enLabel));
+    const btn = document.getElementById('lang');
+    btn.innerHTML = l === 'fr' ? '<span aria-hidden="true">EN</span> / <span class="on" aria-hidden="true">FR</span>' : '<span class="on" aria-hidden="true">EN</span> / <span aria-hidden="true">FR</span>';
+    btn.setAttribute('aria-label', MSG[l].toggle);
+    btn.lang = l === 'fr' ? 'en' : 'fr';
+    document.getElementById('copied').textContent = '';
+    show(step);
+    try { localStorage.setItem('lang', l); } catch {}
+  }
+  document.getElementById('lang').addEventListener('click', () => setLang(lang === 'en' ? 'fr' : 'en'));
+
+  // How I work: step tabs
+  const tabs = document.querySelectorAll('.step-tabs [role="tab"]');
+  const title = document.getElementById('step-title'), text = document.getElementById('step-text');
+  function show(i) {
+    step = i;
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+    title.textContent = STEPS[lang][i][0]; text.textContent = STEPS[lang][i][1];
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = (i + d + tabs.length) % tabs.length; show(n); tabs[n].focus(); }
+    });
+  });
+
+  // Project filters
+  const filterBtns = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('#grid .proj');
+  filterBtns.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    filterBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    cards.forEach(c => { c.hidden = f !== 'all' && !c.dataset.tags.split(' ').includes(f); });
+  }));
+
+  // Project detail dialogs
+  document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+    document.getElementById(b.dataset.open).showModal();
+  }));
+  document.querySelectorAll('dialog.detail').forEach(d => {
+    d.querySelector('.close').addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  });
+
+  // Copy email
+  const status = document.getElementById('copied');
+  document.getElementById('copy').addEventListener('click', async () => {
+    const email = document.getElementById('email').textContent;
+    try { await navigator.clipboard.writeText(email); status.textContent = MSG[lang].copied; }
+    catch { status.textContent = MSG[lang].failed; }
+  });
+
+  // Highlight the nav pill for the section on screen
+  const links = [...document.querySelectorAll('.nav ul a')];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) links.forEach(l => l.setAttribute('aria-current', l.getAttribute('href') === '#' + en.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(l => { const s = document.querySelector(l.getAttribute('href')); if (s) io.observe(s); });
+
+  // Start in the language from ?lang=, then the saved choice, else English
+  const fromUrl = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch {}
+  setLang(fromUrl === 'fr' || fromUrl === 'en' ? fromUrl : saved === 'fr' ? 'fr' : 'en');
+</script>
+</body>
+</html>
