@@ -131,7 +131,8 @@
     background: #202020; border: 2px solid var(--bg); transform: rotate(-6deg) translateY(-.04em);
   }
   .inset.r { transform: rotate(7deg) translateY(-.04em); }
-  .inset img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; display: block; }
+  .inset.photo { width: .95em; transform: rotate(-3deg) translateY(-.04em); }
+  .inset img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
   .inset .initials {
     position: absolute; inset: 0; display: grid; place-items: center;
     background: var(--yellow); color: var(--on-yellow); font-size: .42em; letter-spacing: 0;
@@ -397,7 +398,7 @@
 
     <p class="hello" data-i18n="hero.hello">Hi, I'm Orlando Kodjo, a final-year engineering student at ISEP Paris</p>
     <h1 class="headline">
-      <span class="line"><span class="inset" aria-hidden="true"><span class="initials">OK</span><img src="photo.jpg" alt="" onerror="this.remove()"></span><span data-i18n="hero.l1">I build AI</span></span>
+      <span class="line"><span class="inset photo" aria-hidden="true"><span class="initials">OK</span><img src="photo.jpg" alt="" onerror="this.remove()"></span><span data-i18n="hero.l1">I build AI</span></span>
       <span class="line" data-i18n="hero.l2">that ships to</span>
       <span class="line"><span data-i18n="hero.l3">real users</span><span class="inset r" aria-hidden="true"><span class="term"><span class="y">$</span> mcp_server<br><span class="y">✓</span> 14 tools</span></span></span>
       <span class="tag"><span class="pill" data-i18n="hero.role">Applied AI Engineer</span></span>
@@ -498,7 +499,7 @@
             <dt>Stack</dt>
             <dd>React, Java Spring Boot, PostgreSQL</dd>
             <dt>Code</dt>
-            <dd><a href="https://github.com/orla-ske/st-lucy-backend">Back end</a> and <a href="https://github.com/orla-ske/stlucy-react">front end</a></dd>
+            <dd>Private, as it belongs to the client. <a href="mailto:orlandokodjo@yahoo.com?subject=Code%20access%3A%20eye%20clinic%20ERP">Ask me for access</a></dd>
           </dl>
         </div>
       </details>
@@ -628,7 +629,7 @@
           <h3 data-i18n="c.erp.h">Eye clinic ERP</h3>
           <p data-i18n="c.erp">Built alone in three months, from two days of observation to daily use at a clinic in Ghana. See Experience for the full story.</p>
           <ul class="chips"><li>React</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
-          <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/st-lucy-backend">Code</a><a class="btn" href="https://github.com/orla-ske/stlucy-react" data-i18n="b.front">Front end</a></div>
+          <div class="actions"><a class="btn" href="mailto:orlandokodjo@yahoo.com?subject=Code%20access%3A%20eye%20clinic%20ERP" data-i18n="b.private">Private repo, ask me for access</a></div>
         </div>
       </article>
 
@@ -658,7 +659,7 @@
           <h3>Pit Panic</h3>
           <p data-i18n="c.pp">Couch co-op garage game for one to four players, with a twelve-shift story mode and an endless mode.</p>
           <ul class="chips"><li>Godot 4</li><li>GDScript</li></ul>
-          <div class="actions"><a class="btn btn-yellow" href="https://github.com/orla-ske/pit-panic">Code</a></div>
+          <div class="actions"><a class="btn" href="mailto:orlandokodjo@yahoo.com?subject=Code%20access%3A%20Pit%20Panic" data-i18n="b.private">Private repo, ask me for access</a></div>
         </div>
       </article>
     </div>
@@ -889,7 +890,7 @@
       <dt>Livraison</dt><dd>Démos mensuelles avec le personnel, puis déploiement et formation de tous les utilisateurs.</dd>
       <dt>Résultat</dt><dd>En production et utilisé tous les jours.</dd>
       <dt>Stack</dt><dd>React, Java Spring Boot, PostgreSQL</dd>
-      <dt>Code</dt><dd><a href="https://github.com/orla-ske/st-lucy-backend">Back end</a> et <a href="https://github.com/orla-ske/stlucy-react">front end</a></dd></dl>`,
+      <dt>Code</dt><dd>Privé, car il appartient au client. <a href="mailto:orlandokodjo@yahoo.com?subject=Code%20access%3A%20eye%20clinic%20ERP">Demandez-moi l'accès</a></dd></dl>`,
     "exp.pr.k": "Profila, contrat", "exp.pr.role": "Ingénieur backend", "exp.pr.loc": "Lucerne, Suisse (à distance)", "exp.pr.d": "Avr. à oct. 2024",
     "exp.pr.body": `<p class="context">Une plateforme qui permet à chacun de gérer ses données personnelles et son consentement au titre du RGPD.</p>
       <dl><dt>Conformité</dt><dd>Conception d'un middleware GraphQL et REST qui centralise le consentement des utilisateurs, avec les équipes produit et juridique. Conformité en hausse de 40 %, solution adoptée sans refonte majeure.</dd>
@@ -902,7 +903,7 @@
     "proj.h": "Ce que j'ai construit, par domaine",
     "proj.p": "Choisissez un domaine pour filtrer. « Lire l'histoire » ouvre le récit complet : le problème, ce que j'ai construit et les choix qui ont compté.",
     "f.all": "Tout", "f.ai": "IA et ML", "f.data": "Data", "f.backend": "Backend", "f.systems": "Systèmes", "f.games": "Jeux",
-    "b.story": "Lire l'histoire", "b.front": "Front end", "b.code": "Voir le code",
+    "b.story": "Lire l'histoire", "b.private": "Dépôt privé, demandez-moi l'accès", "b.code": "Voir le code",
     "chip.team": "Équipe", "chip.research": "Recherche", "chip.crypto": "Cryptographie",
     "c.js": "Un agent GenAI sur un serveur MCP de 14 outils. Il collecte les offres d'emploi, les note par rapport à un CV avec un LLM et envoie un récapitulatif par e-mail.",
     "c.ag": "La couche IA d'une plateforme de cybersécurité, conçue pour un concours Capgemini. J'ai conçu le superviseur qui détecte un modèle empoisonné.",
