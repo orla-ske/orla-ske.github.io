@@ -131,13 +131,6 @@
     background: #202020; border: 2px solid var(--bg); transform: rotate(-6deg) translateY(-.04em);
   }
   .inset.r { transform: rotate(7deg) translateY(-.04em); }
-  .inset.photo { width: .86em; height: .72em; vertical-align: baseline; border-radius: .12em; border: 0; margin: 0 .16em 0 0; transform: none; }
-  .inset.photo img { object-position: center 18%; }
-  .inset img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
-  .inset .initials {
-    position: absolute; inset: 0; display: grid; place-items: center;
-    background: var(--yellow); color: var(--on-yellow); font-size: .42em; letter-spacing: 0;
-  }
   .inset .term {
     position: absolute; inset: 0; padding: .14em .16em; text-align: left;
     font: 500 .14em/1.3 "JetBrains Mono", monospace; text-transform: none; color: #cfcfcb; letter-spacing: 0;
@@ -399,7 +392,7 @@
 
     <p class="hello" data-i18n="hero.hello">Hi, I'm Orlando Kodjo, a final-year engineering student at ISEP Paris</p>
     <h1 class="headline">
-      <span class="line"><span class="inset photo" aria-hidden="true"><span class="initials">OK</span><img src="photo.jpg" alt="" onerror="this.remove()"></span><span data-i18n="hero.l1">I build AI</span></span>
+      <span class="line"><span data-i18n="hero.l1">I build AI</span></span>
       <span class="line" data-i18n="hero.l2">that ships to</span>
       <span class="line"><span data-i18n="hero.l3">real users</span><span class="inset r" aria-hidden="true"><span class="term"><span class="y">$</span> mcp_server<br><span class="y">✓</span> 14 tools</span></span></span>
       <span class="tag"><span class="pill" data-i18n="hero.role">Applied AI Engineer</span></span>
